@@ -19,7 +19,7 @@ npm run build:native
 npm test
 ```
 
-The compiler produces the installable `native/build/kayan_keyboard.kmp` and desktop/web assets. The package includes its own license and keyboard documentation. The web prototype can also be served using `npm run preview` (Python 3 required, then visit http://localhost:8000).
+The compiler produces the installable `native/build/kayan_keyboard.kmp` and desktop/web assets. The package includes its own license and keyboard documentation. The web prototype can also be served using `npm run preview` (Python 3 required, then visit http://localhost:3000).
 
 ## Layout reference
 
@@ -35,7 +35,7 @@ The upstream desktop mapping has these mark shortcuts. Type the base vowel, then
 | X | ◌̂̌ |
 | Shift + hyphen | ◌̄ |
 
-The actual output is the combining mark, not the dotted circle. The native package supports right Alt on Q/F/J/Z/X/V for uppercase Latin letters and includes SIL's original phone/tablet layout. The web prototype has direct mark buttons even in QWERTY mode. For rendering, try Andika (not bundled): https://software.sil.org/andika/. Some font/device combinations handle stacked diacritics imperfectly.
+The actual output is the combining mark, not the dotted circle. The native package supports right Alt on Q/F/J/Z/X/V for uppercase Latin letters and includes SIL's original phone layout. The web prototype has direct mark buttons even in QWERTY mode. For rendering, try Andika (not bundled): https://software.sil.org/andika/. Some font/device combinations handle stacked diacritics imperfectly.
 
 ## Tested
 - Keyman compiler 18.0.255: source and package compiled successfully.
