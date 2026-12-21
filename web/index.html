@@ -1,0 +1,116 @@
+<!doctype html>
+<!-- Upstream SIL keyboard mapping license:
+The MIT License (MIT)
+
+Copyright (c) 2017-2025 SIL Global
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KaYan-KeyBoard · Typing workspace</title>
+<style>
+:root { color-scheme:light; --paper:#f5f6f1; --card:#fff; --ink:#21332d; --muted:#677670; --line:#e1e7df; --green:#1f6b52; --soft:#e7f2e9; --key:#fff; --shadow:0 2px 0 #d5ddd4; font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink)}button,textarea{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,textarea:focus-visible{outline:3px solid #82b792;outline-offset:2px}button:hover{filter:brightness(.97)}button:active{transform:translateY(1px)}header{display:flex;align-items:center;justify-content:space-between;padding:24px clamp(18px,5vw,70px);border-bottom:1px solid var(--line);background:#fff}.brand{display:flex;gap:13px;align-items:center}.logotype{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--green);color:white;font-size:28px;font-weight:650; font-family:Andika,serif}.brand h1{font-size:17px;margin:0;letter-spacing:-.5px}.brand p,.sub{font-size:12px;color:var(--muted);margin:3px 0 0}.offline{font-size:12px;display:flex;align-items:center;gap:6px;color:var(--green)}.offline:before{content:"";width:7px;height:7px;background:var(--green);border-radius:50%}main{max-width:1080px;margin:0 auto;padding:40px 20px 50px}.heading{margin-bottom:20px;display:flex;justify-content:space-between;align-items:end;gap:18px}.heading h2{font-size:clamp(25px,4vw,37px);margin:0;letter-spacing:-1.5px}.heading p{font-size:14px;color:var(--muted);margin:6px 0 0}.mode{display:flex;background:#e6ebe4;padding:4px;border-radius:10px;gap:3px;flex-shrink:0}.mode button{border:none;background:none;border-radius:7px;font-size:12px;padding:8px 11px;font-weight:600;white-space:nowrap}.mode button[aria-pressed=true]{background:white;box-shadow:0 1px 3px #0001;color:var(--green)}.workspace{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:16px}.editor{display:flex;flex-direction:column}.editor,.reference{border:1px solid var(--line);background:var(--card);border-radius:16px;overflow:hidden}.toolbar{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px;justify-content:space-between}.label{font-size:13px;font-weight:650}.actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.action{border:1px solid var(--line);background:white;border-radius:7px;padding:7px 10px;font-size:12px}.primary{background:var(--green);color:white;border-color:var(--green)}textarea{flex:1;resize:vertical;width:100%;min-height:235px;border:0;padding:20px;background:white;color:var(--ink);font-family:Andika,"Segoe UI",sans-serif;font-size:22px;line-height:1.7;outline:none!important}textarea:focus{box-shadow:inset 0 0 0 2px #d3e7d6}textarea::placeholder{font-size:17px;color:#9eaaa3}.status{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);padding:12px 16px;font-size:12px;color:var(--muted)}.reference{padding:18px}.reference h3{margin:0 0 6px;font-size:15px}.reference p{font-size:13px;line-height:1.55;color:var(--muted);margin:0 0 15px}.refrow{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:12px}.refrow span:first-child{font-family:Andika,sans-serif;font-size:19px;color:var(--green);width:34px;text-align:center}.keyboard{margin-top:18px;padding:20px;background:#e9eee7;border:1px solid #dbe3d8;border-radius:18px;user-select:none}.keyboard-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px}.keyboard-head p{font-size:12px;color:var(--muted);margin:0}.marks{display:flex;gap:6px;margin:0 0 14px;flex-wrap:wrap}.mark{background:#d8eadb;color:#21583f;border:1px solid #c9e2cd;border-radius:9px;font-family:Andika,sans-serif;min-width:45px;min-height:45px;font-size:20px;flex:1}.rows{display:flex;flex-direction:column;gap:7px}.keyrow{display:flex;justify-content:center;gap:6px}.key{min-width:0;flex:1;max-width:72px;min-height:47px;border:1px solid #e0e5df;border-radius:8px;background:var(--key);box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:Andika,sans-serif;font-weight:600;font-size:19px;padding:3px;line-height:1.2}.key small{font:9px system-ui;color:#7c8a80;font-weight:500}.key.special{background:#d6dfd5;color:#466154;font:13px system-ui;font-weight:650;flex:1.6;max-width:100px}.key.space{flex:6;max-width:500px;background:#fff}.key.active{background:var(--green);color:white}.key.accent{background:#d9ebdf;color:var(--green)}footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:19px 2px;font-size:12px;color:var(--muted)}a{color:var(--green)}@media(max-width:760px){header{padding:16px}main{padding:25px 12px}.heading{align-items:start;flex-direction:column}.workspace{grid-template-columns:1fr}.reference{display:none}.keyboard{padding:9px}.keyrow{gap:3px}.key{font-size:17px;min-height:43px;border-radius:6px}.marks{gap:4px}.mark{min-width:32px;min-height:40px}.toolbar{padding:10px}.actions{gap:4px}.action{padding:6px 7px}textarea{min-height:180px}.keyboard-head{padding:3px}.keyboard-head p{font-size:11px}}
+/* Do not prevent text selection inside the editor. */
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logotype" aria-hidden="true">ǎ</div><div><h1>KaYan-KeyBoard</h1><p>Kayǎn typing workspace</p></div></div><span class="offline">Local · offline</span></header>
+<main>
+<div class="heading"><div><h2>Write in Kayǎn.</h2><p>Type using your keyboard or tap the letters and tone marks below.</p></div><div class="mode" role="group" aria-label="Typing layout"><button id="standard" aria-pressed="true">QWERTY</button><button id="legacy" aria-pressed="false">SIL layout</button></div></div>
+<div class="workspace"><section class="editor"><div class="toolbar"><span class="label">Your text</span><div class="actions"><button class="action" id="clear">Clear</button><button class="action" id="download">Save .txt</button><button class="action primary" id="copy">Copy</button></div></div><textarea id="editor" aria-label="Kayan text editor" placeholder="Start typing here…" spellcheck="false" autocapitalize="off" autocomplete="off" lang="pdu"></textarea><div class="status"><span id="count">0 characters · 0 words</span><span id="notice" role="status">Ready to type</span></div></section>
+<aside class="reference"><h3>Writing with marks</h3><p>Enter the vowel, then the vowel-change mark, then the tone mark.</p><div class="refrow"><span>◌̀</span> Grave</div><div class="refrow"><span>◌́</span> Acute</div><div class="refrow"><span>◌̂</span> Circumflex</div><div class="refrow"><span>◌̌</span> Caron</div><div class="refrow"><span>◌̄</span> Macron</div><p style="margin:12px 0 0">Font rendering may vary by device.</p></aside></div>
+<section class="keyboard" aria-label="On-screen keyboard"><div class="keyboard-head"><span class="label">Keyboard</span><p id="modehint">All 26 letters · marks above</p></div><div class="marks" id="marks" aria-label="Combining marks"></div><div class="rows" id="keys"></div></section>
+<footer><span>Based on SIL Global's <a href="https://help.keyman.com/keyboard/kayan/1.5.4/kayan" target="_blank" rel="noreferrer">Kayǎn layout</a> · MIT</span><span>v0.1.0 · Local prototype</span></footer>
+</main>
+<script>
+/* Unicode text engine. The SIL key mappings below reflect the upstream 1.5.4 desktop rules. */
+const MARKS = [['\u0300','Grave'],['\u0301','Acute'],['\u0302','Circumflex'],['\u030C','Caron'],['\u0304','Macron'],['\u0300\u030C','Grave + caron'],['\u0302\u030C','Circumflex + caron']];
+const LEGACY = {q:'\u0300\u030C',f:'\u0300',j:'\u0302',z:'\u0301',x:'\u0302\u030C',v:'\u030C','`':'\u0300'};
+const KEYS = ['qwertyuiop','asdfghjkl','zxcvbnm'];
+const LETTERS = new Set(KEYS.join(''));
+const OVERRIDES = {'Backquote':'`','Minus':'-','Digit6':'6'};
+const displayKey = s => /^\p{M}/u.test(s) ? '◌'+s : s;
+function mapKey(c,shift=false,legacy=false,alt=false) {
+  if(!legacy) return shift ? c.toUpperCase() : c;
+  if(alt && Object.hasOwn(LEGACY,c) && LETTERS.has(c)) return c.toUpperCase();
+  if(shift && c==='6') return '\u0302';
+  if(shift && c==='-') return '\u0304';
+  if(shift && c==='`') return '~';
+  if(Object.hasOwn(LEGACY,c)) return shift ? c : LEGACY[c];
+  return shift ? c.toUpperCase() : c;
+}
+function deleteBefore(text,pos) {
+  // Delete one code point so a combining mark can be corrected without dropping its vowel.
+  return pos - (Array.from(text.slice(0,pos)).at(-1)?.length || 0);
+}
+function countText(text) {
+  const chars = typeof Intl.Segmenter==='function' ? Array.from(new Intl.Segmenter(undefined,{granularity:'grapheme'}).segment(text)).length : Array.from(text).length;
+  return {chars,words:text.trim()?text.trim().split(/\s+/u).length:0};
+}
+/* End text engine */
+const editor=document.querySelector('#editor'), keys=document.querySelector('#keys'), notice=document.querySelector('#notice');
+const count=document.querySelector('#count');
+let mode='standard',shift=false,lastStart=0,lastEnd=0;
+function update(){const stat=countText(editor.value);count.textContent=stat.chars+' character'+(stat.chars===1?'':'s')+' · '+stat.words+' word'+(stat.words===1?'':'s');lastStart=editor.selectionStart;lastEnd=editor.selectionEnd}
+function remember(){lastStart=editor.selectionStart;lastEnd=editor.selectionEnd}
+function insert(value){
+  editor.setRangeText(value,lastStart,lastEnd,'end');editor.focus({preventScroll:true});update();notice.textContent='Ready to type';
+}
+function backspace(){const start=lastStart===lastEnd?deleteBefore(editor.value,lastStart):lastStart;editor.setRangeText('',start,lastEnd,'end');editor.focus({preventScroll:true});update()}
+function button(label,cls,fn,detail){
+ const el=document.createElement('button');el.type='button';el.className=cls;el.textContent=label;
+ if(detail){const hint=document.createElement('small');hint.textContent=detail;el.append(hint)}
+ el.addEventListener('pointerdown',e=>e.preventDefault());el.addEventListener('click',fn);return el;
+}
+function render(){
+ keys.replaceChildren();
+ const row0=document.createElement('div');row0.className='keyrow';
+ const nums=shift?'!@#$%^&*()':'1234567890';
+ Array.from(nums).forEach((n,i)=>{const k=mode==='legacy'&&shift&&i===5?'\u0302':n;row0.append(button(displayKey(k),'key',()=>insert(k)))});keys.append(row0);
+ KEYS.forEach((r,i)=>{
+  const row=document.createElement('div');row.className='keyrow';
+  if(i===2){const b=button('⇧','key special'+(shift?' active':''),()=>{shift=!shift;render()});b.setAttribute('aria-label','Shift');b.setAttribute('aria-pressed',String(shift));row.append(b)}
+  for(const c of r){const output=mapKey(c,shift,mode==='legacy');row.append(button(displayKey(output),'key'+(/^\p{M}/u.test(output)?' accent':''),()=>{insert(output);if(shift){shift=false;render()}},output!==c?c.toUpperCase():null))}
+  if(i===2){const b=button('⌫','key special',backspace);b.setAttribute('aria-label','Backspace');row.append(b)}keys.append(row)
+ });
+ const bottom=document.createElement('div');bottom.className='keyrow';
+ bottom.append(button('-','key',()=>insert('-')),button(',','key',()=>insert(',')),button('Kayǎn · Space','key special space',()=>insert(' ')),button('.','key',()=>insert('.')),button('Enter','key special',()=>insert('\n')));keys.append(bottom);
+}
+for(const [s,name] of MARKS){let b=button(displayKey(s),'mark',()=>insert(s));b.title=name;b.setAttribute('aria-label',name);document.querySelector('#marks').append(b)}
+for(const id of ['standard','legacy'])document.querySelector('#'+id).addEventListener('click',()=>{mode=id;shift=false;for(const m of ['standard','legacy'])document.querySelector('#'+m).setAttribute('aria-pressed',String(mode===m));document.querySelector('#modehint').textContent=mode==='legacy'?'SIL desktop letter shortcuts':'All 26 letters · marks above';render()});
+editor.addEventListener('input',update);for(const ev of ['select','click','keyup','focus','blur'])editor.addEventListener(ev,remember);
+editor.addEventListener('keydown',e=>{
+ if(mode!=='legacy'||e.isComposing||e.metaKey)return;
+ const alt=e.getModifierState('AltGraph')||(e.altKey&&!e.ctrlKey);
+ if((e.ctrlKey||e.altKey)&&!alt)return;
+ const physical=e.code.startsWith('Key')?e.code.slice(3).toLowerCase():OVERRIDES[e.code];
+ if(!physical||(!LETTERS.has(physical)&&!Object.hasOwn(LEGACY,physical)&&!(e.shiftKey&&(physical==='-'||physical==='6'))))return;
+ if(alt&&!(Object.hasOwn(LEGACY,physical)&&LETTERS.has(physical)))return;
+ const out=mapKey(physical,e.shiftKey,true,alt);e.preventDefault();remember();insert(out);
+});
+document.querySelector('#clear').addEventListener('click',()=>{if(editor.value&&!confirm('Clear the current text?'))return;editor.value='';update();editor.focus();notice.textContent='Cleared'});
+document.querySelector('#copy').addEventListener('click',async()=>{if(!editor.value){notice.textContent='Nothing to copy';return}try{if(!navigator.clipboard)throw Error();await navigator.clipboard.writeText(editor.value);notice.textContent='Copied'}catch{const start=lastStart,end=lastEnd;editor.focus();editor.select();let ok=false;try{ok=document.execCommand('copy')}catch{}editor.setSelectionRange(start,end);remember();notice.textContent=ok?'Copied':'Copy manually with Ctrl/Cmd+C';}});
+document.querySelector('#download').addEventListener('click',()=>{const url=URL.createObjectURL(new Blob([editor.value],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='kayan-text.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);notice.textContent='Text exported'});
+render();update();
+</script>
+</body>
+</html>
