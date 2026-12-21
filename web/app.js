@@ -35,6 +35,10 @@ function update() {
 }
 
 function insert(value) {
+  if (/^\p{M}/u.test(value) && (sample || !editor.selectionStart ||
+      /\s/u.test(editor.value[editor.selectionStart - 1]))) {
+    return announce('Type a vowel first, then add a mark.');
+  }
   if (sample) editor.setSelectionRange(0, editor.value.length);
   editor.setRangeText(value, editor.selectionStart, editor.selectionEnd, 'end');
   update();
@@ -43,6 +47,7 @@ function insert(value) {
 }
 
 function backspace() {
+  if (sample) editor.setSelectionRange(0, editor.value.length);
   const {value, selectionStart, selectionEnd} = editor;
   const start = selectionStart === selectionEnd ? deleteBefore(value, selectionStart) : selectionStart;
   editor.setRangeText('', start, selectionEnd, 'end');
