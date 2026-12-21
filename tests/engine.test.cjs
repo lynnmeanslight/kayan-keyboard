@@ -1,12 +1,7 @@
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
-const vm=require('node:vm');
-const html=fs.readFileSync(require('node:path').join(__dirname,'../web/index.html'),'utf8');
-const engine=html.split('/* Unicode text engine.')[1].split('/* End text engine */')[0];
-const context=vm.createContext({});
-vm.runInContext('/* Unicode text engine.'+engine+'; this.api={mapKey,deleteBefore,countText}',context);
-const {mapKey,deleteBefore,countText}=context.api;
+const {mapKey,deleteBefore,countText}=require('../web/engine.js');
 test('all standard letters are preserved',()=>{for(const c of 'abcdefghijklmnopqrstuvwxyz'){assert.equal(mapKey(c),c);assert.equal(mapKey(c,true),c.toUpperCase())}});
 test('SIL mark keys and shift mappings',()=>{for(const [c,m] of Object.entries({q:'\u0300\u030c',f:'\u0300',j:'\u0302',z:'\u0301',x:'\u0302\u030c',v:'\u030c'})){assert.equal(mapKey(c,false,true),m);assert.equal(mapKey(c,true,true),c);assert.equal(mapKey(c,false,true,true),c.toUpperCase())}assert.equal(mapKey('6',true,true),'\u0302');assert.equal(mapKey('-',true,true),'\u0304')});
 test('deletion preserves base vowel and removes final mark',()=>{assert.equal(deleteBefore('a\u0300\u030c',3),2);assert.equal(deleteBefore('🙂',2),0);assert.equal(deleteBefore('',0),0)});
